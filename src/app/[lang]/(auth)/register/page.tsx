@@ -15,7 +15,13 @@ export default async function RegisterPage() {
     <RegisterForm
       t={t.auth}
       services={t.nav.serviceItems}
-      links={{ login: href(locale, "login"), terms: href(locale, "terms"), privacy: href(locale, "privacy") }}
+      links={{
+        login: href(locale, "login"),
+        terms: href(locale, "terms"),
+        privacy: href(locale, "privacy"),
+        dashboard: href(locale, "dashboard"),
+        verification: href(locale, "verification"),
+      }}
     />
   )
 }

@@ -10,6 +10,7 @@ import { navIcons, type ServiceKey } from "@/components/site/nav-icons"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { formatNumber, formatTaka } from "@/lib/money"
+import { useDemo } from "@/lib/demo-store"
 import { cn } from "@/lib/utils"
 
 type M = Dictionary["portal"]["messages"]
@@ -47,6 +48,9 @@ export function MessagesView({
   const [filter, setFilter] = useState<"all" | "unread">("all")
   const [query, setQuery] = useState("")
   const [draft, setDraft] = useState("")
+  const demo = useDemo()
+  // the booking's status as changed in this browser (pay, start, done…), else the sample one
+  const liveStatus = (th: { bookingId: string; status: string }) => (demo.bookingStatus[th.bookingId] ?? th.status) as TaskStatus
   const logRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -198,10 +202,10 @@ export function MessagesView({
             </p>
           </div>
           <div className="flex w-full items-center gap-2 2xl:w-auto">
-            <TaskStatusBadge status={thread.status as TaskStatus} label={statusLabels[thread.status as TaskStatus]} />
+            <TaskStatusBadge status={liveStatus(thread)} label={statusLabels[liveStatus(thread)]} />
             <span className="text-14 font-semibold text-ink tabular-nums">{formatTaka(thread.amount * 100, locale)}</span>
             <Link
-              href={bookingsHref}
+              href={`${bookingsHref}/${thread.bookingId}`}
               className="ml-auto inline-flex h-10 items-center rounded-full border border-line px-4 text-14 font-medium text-ink transition-colors hover:bg-paper 2xl:ml-2"
             >
               {t.viewBooking}

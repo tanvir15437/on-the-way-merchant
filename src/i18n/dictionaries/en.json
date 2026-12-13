@@ -169,7 +169,9 @@
         "Chat without sharing your number",
         "Ratings after every trip and task"
       ]
-    }
+    },
+    "loggedIn": "You're in. (Demo: no real account.)",
+    "toDashboard": "Go to dashboard"
   },
   "portal": {
     "user": {
@@ -197,7 +199,9 @@
         "profile": "Profile",
         "settings": "Settings",
         "forYou": "For you",
-        "preferences": "Match preferences"
+        "preferences": "Match preferences",
+        "myOffers": "My offers",
+        "notifications": "Notifications"
       },
       "backToSite": "Back to site",
       "logout": "Log out",
@@ -370,7 +374,9 @@
       "showing": "{from}–{to} of {total}",
       "rows": [
         {
+          "id": "b1",
           "name": "Tanvir",
+          "who": "man3",
           "phone": "017•• ••• 261",
           "service": "ride",
           "role": "requested",
@@ -379,10 +385,13 @@
           "where": "Barishal → Patuakhali",
           "when": "Fri, 7:00 AM",
           "status": "funded",
-          "amount": 250
+          "amount": 250,
+          "title": "Seat to Patuakhali"
         },
         {
+          "id": "b2",
           "name": "Nusrat",
+          "who": "woman1",
           "phone": "018•• ••• 114",
           "service": "tasks",
           "role": "doing",
@@ -391,10 +400,13 @@
           "where": "Nathullabad, Barishal",
           "when": "Tomorrow, 10:00 AM",
           "status": "assigned",
-          "amount": 400
+          "amount": 400,
+          "title": "Fan repair at Nusrat's parents' home"
         },
         {
+          "id": "b3",
           "name": "Mitu",
+          "who": "woman2",
           "phone": "019•• ••• 732",
           "service": "send",
           "role": "doing",
@@ -403,10 +415,13 @@
           "where": "Barishal → Dhaka",
           "when": "Today, 8:00 PM",
           "status": "in_progress",
-          "amount": 150
+          "amount": 150,
+          "title": "Carry documents to Dhaka"
         },
         {
+          "id": "b4",
           "name": "Arif",
+          "who": "man2",
           "phone": "017•• ••• 905",
           "service": "flat",
           "role": "requested",
@@ -415,10 +430,13 @@
           "where": "Mirpur 10, Dhaka",
           "when": "Sat, 4:00 PM",
           "status": "awaiting_confirmation",
-          "amount": 500
+          "amount": 500,
+          "title": "Flat visit in Mirpur 10"
         },
         {
+          "id": "b5",
           "name": "Sumaiya",
+          "who": "woman2",
           "phone": "016•• ••• 448",
           "service": "ride",
           "role": "requested",
@@ -427,10 +445,13 @@
           "where": "Barishal → Dhaka",
           "when": "Sun, 6:30 AM",
           "status": "open",
-          "amount": 600
+          "amount": 600,
+          "title": "Seat to Dhaka in an AC car"
         },
         {
+          "id": "b6",
           "name": "Jahid",
+          "who": "man1",
           "phone": "015•• ••• 380",
           "service": "tasks",
           "role": "doing",
@@ -439,10 +460,13 @@
           "where": "Sadar Road, Barishal",
           "when": "10 Dec",
           "status": "completed",
-          "amount": 250
+          "amount": 250,
+          "title": "Weekly bazar for Jahid"
         },
         {
+          "id": "b7",
           "name": "Hasan",
+          "who": "man3",
           "phone": "017•• ••• 562",
           "service": "send",
           "role": "requested",
@@ -451,10 +475,13 @@
           "where": "Khulna → Barishal",
           "when": "9 Dec",
           "status": "completed",
-          "amount": 120
+          "amount": 120,
+          "title": "Parcel from Khulna"
         },
         {
+          "id": "b8",
           "name": "Shila",
+          "who": "woman1",
           "phone": "018•• ••• 019",
           "service": "flat",
           "role": "doing",
@@ -463,10 +490,13 @@
           "where": "Nilkhet, Dhaka",
           "when": "8 Dec",
           "status": "completed",
-          "amount": 400
+          "amount": 400,
+          "title": "Flat check in Nilkhet"
         },
         {
+          "id": "b9",
           "name": "Karim",
+          "who": "man2",
           "phone": "019•• ••• 274",
           "service": "ride",
           "role": "doing",
@@ -475,10 +505,13 @@
           "where": "Faridpur → Dhaka",
           "when": "7 Dec",
           "status": "cancelled",
-          "amount": 300
+          "amount": 300,
+          "title": "Ride to Dhaka"
         },
         {
+          "id": "b10",
           "name": "Rumana",
+          "who": "woman2",
           "phone": "016•• ••• 655",
           "service": "tasks",
           "role": "requested",
@@ -487,10 +520,13 @@
           "where": "Band Road, Barishal",
           "when": "5 Dec",
           "status": "completed",
-          "amount": 800
+          "amount": 800,
+          "title": "Deep clean of two rooms"
         },
         {
+          "id": "b11",
           "name": "Sabbir",
+          "who": "man1",
           "phone": "015•• ••• 843",
           "service": "send",
           "role": "doing",
@@ -499,10 +535,13 @@
           "where": "Khulna → Dhaka",
           "when": "3 Dec",
           "status": "completed",
-          "amount": 200
+          "amount": 200,
+          "title": "Parcel to Dhaka"
         },
         {
+          "id": "b12",
           "name": "Imran",
+          "who": "man3",
           "phone": "017•• ••• 128",
           "service": "flat",
           "role": "requested",
@@ -511,7 +550,38 @@
           "where": "Sonadanga, Khulna",
           "when": "1 Dec",
           "status": "completed",
-          "amount": 450
+          "amount": 450,
+          "title": "Flat visit in Sonadanga"
+        },
+        {
+          "id": "b13",
+          "name": "Jahid",
+          "who": "man1",
+          "phone": "015•• ••• 380",
+          "service": "tasks",
+          "role": "requested",
+          "title": "Bazar for my mother every Thursday",
+          "message": "I'll send a photo of the receipt.",
+          "messageAt": "Today, 7:45 AM",
+          "where": "Sadar Road, Barishal",
+          "when": "Thu, before 11 AM",
+          "status": "funded",
+          "amount": 250
+        },
+        {
+          "id": "b14",
+          "name": "Karim",
+          "who": "man2",
+          "phone": "019•• ••• 274",
+          "service": "tasks",
+          "role": "requested",
+          "title": "Fan repair at my parents' home",
+          "message": "The fan works now. Thank you!",
+          "messageAt": "5 Dec, 1:10 PM",
+          "where": "Nathullabad, Barishal",
+          "when": "5 Dec",
+          "status": "completed",
+          "amount": 400
         }
       ],
       "pagination": "Pages"
@@ -586,7 +656,8 @@
               "text": "Please bring one small bag only, the boot is full.",
               "at": "10:31 AM"
             }
-          ]
+          ],
+          "bookingId": "b1"
         },
         {
           "name": "Nusrat",
@@ -619,7 +690,8 @@
               "text": "The fan makes a noise and stops.",
               "at": "9:12 AM"
             }
-          ]
+          ],
+          "bookingId": "b2"
         },
         {
           "name": "Mitu",
@@ -658,7 +730,8 @@
               "text": "Thank you! My cousin Rana will meet you there and give you the code.",
               "at": "8:52 AM"
             }
-          ]
+          ],
+          "bookingId": "b3"
         },
         {
           "name": "Arif",
@@ -691,7 +764,8 @@
               "text": "Arif marked the visit done. Check the report, then enter your code.",
               "at": "7:31 PM"
             }
-          ]
+          ],
+          "bookingId": "b4"
         },
         {
           "name": "Sumaiya",
@@ -719,7 +793,8 @@
               "text": "Yes, one medium suitcase is fine.",
               "at": "2:45 PM"
             }
-          ]
+          ],
+          "bookingId": "b5"
         },
         {
           "name": "Jahid",
@@ -752,7 +827,8 @@
               "text": "Got everything. Thanks a lot!",
               "at": "7:42 PM"
             }
-          ]
+          ],
+          "bookingId": "b6"
         }
       ]
     },
@@ -993,6 +1069,7 @@
       },
       "posts": [
         {
+          "id": "m1",
           "service": "tasks",
           "title": "Fix the kitchen tap",
           "where": "Band Road, Barishal",
@@ -1004,6 +1081,8 @@
           "posted": "Posted 2 days ago",
           "offers": [
             {
+              "id": "o11",
+              "who": "man1",
               "name": "Karim",
               "note": "I can come tomorrow morning. I bring my own tools.",
               "price": 300,
@@ -1011,6 +1090,8 @@
               "jobs": 32
             },
             {
+              "id": "o12",
+              "who": "woman1",
               "name": "Rumana",
               "note": "I've fixed taps in this area for three years.",
               "price": 280,
@@ -1018,6 +1099,8 @@
               "jobs": 57
             },
             {
+              "id": "o13",
+              "who": "man2",
               "name": "Sohel",
               "note": "Today after 5 PM works for me.",
               "price": 350,
@@ -1027,6 +1110,7 @@
           ]
         },
         {
+          "id": "m2",
           "service": "send",
           "title": "Going to Dhaka on Friday, can carry small items",
           "where": "Barishal → Dhaka",
@@ -1038,6 +1122,8 @@
           "posted": "Posted yesterday",
           "offers": [
             {
+              "id": "o21",
+              "who": "woman2",
               "name": "Mitu",
               "note": "One envelope with documents, very light.",
               "price": 100,
@@ -1045,6 +1131,8 @@
               "jobs": 9
             },
             {
+              "id": "o22",
+              "who": "man3",
               "name": "Hasan",
               "note": "A small box of sweets for my sister in Mirpur.",
               "price": 150,
@@ -1054,6 +1142,7 @@
           ]
         },
         {
+          "id": "m3",
           "service": "ride",
           "title": "2 seats to Patuakhali",
           "where": "Barishal → Patuakhali",
@@ -1065,6 +1154,8 @@
           "posted": "Posted 3 days ago",
           "offers": [
             {
+              "id": "o31",
+              "who": "man3",
               "name": "Tanvir",
               "note": "One seat for me, I have a small bag.",
               "price": 200,
@@ -1074,6 +1165,7 @@
           ]
         },
         {
+          "id": "m4",
           "service": "tasks",
           "title": "Bazar for my mother every Thursday",
           "where": "Sadar Road, Barishal",
@@ -1084,9 +1176,11 @@
           "picked": "Jahid",
           "views": 64,
           "posted": "Posted 1 week ago",
-          "offers": []
+          "offers": [],
+          "bookingId": "b13"
         },
         {
+          "id": "m5",
           "service": "flat",
           "title": "Check a flat in Dhanmondi before I rent it",
           "where": "Dhanmondi 27, Dhaka",
@@ -1099,6 +1193,7 @@
           "offers": []
         },
         {
+          "id": "m6",
           "service": "tasks",
           "title": "Clean the rooftop water tank",
           "where": "Kawnia, Barishal",
@@ -1111,6 +1206,7 @@
           "offers": []
         },
         {
+          "id": "m7",
           "service": "tasks",
           "title": "Fan repair at my parents' home",
           "where": "Nathullabad, Barishal",
@@ -1121,9 +1217,11 @@
           "picked": "Karim",
           "views": 38,
           "posted": "Done 5 Dec",
-          "offers": []
+          "offers": [],
+          "bookingId": "b14"
         },
         {
+          "id": "m8",
           "service": "ride",
           "title": "1 seat to Khulna",
           "where": "Barishal → Khulna",
@@ -1554,10 +1652,10 @@
         "note": "Message",
         "notePlaceholder": "When you can do it, what you'll bring…",
         "send": "Send offer",
-        "sent": "Offer sent. (Demo: only on this page.)",
+        "sent": "Offer sent. Follow it in My offers.",
         "keep": "You keep {amount} after the 7% fee."
       },
-      "asked": "Request sent. (Demo: only on this page.)",
+      "asked": "Request sent. Follow it in Bookings.",
       "empty": "Nothing matches yet. Add more services, areas or routes in your preferences.",
       "reach": {
         "title": "You're being suggested",
@@ -1867,6 +1965,613 @@
       "saved": "Saved. Your For you page now uses these.",
       "reset": "Reset",
       "local": "Saved in this browser until accounts are connected."
+    },
+    "demoControls": {
+      "title": "Demo controls",
+      "text": "Do what the other person would do, to walk through every step. Changes stay in this browser.",
+      "reset": "Reset demo data",
+      "resetDone": "Demo data reset."
+    },
+    "booking": {
+      "back": "All bookings",
+      "title": "Booking",
+      "ref": "Booking no. {id}",
+      "with": "With {name}",
+      "roleRequested": "You asked {name}",
+      "roleDoing": "You're doing this for {name}",
+      "facts": {
+        "when": "When",
+        "where": "Route or area",
+        "price": "Price",
+        "service": "Service"
+      },
+      "progress": "Progress",
+      "steps": {
+        "open": "Asked",
+        "assigned": "Accepted",
+        "funded": "Paid and held",
+        "in_progress": "Started",
+        "awaiting_confirmation": "Marked done",
+        "completed": "Complete"
+      },
+      "stepNow": "Now",
+      "now": {
+        "requested": {
+          "open": {
+            "title": "Waiting for {name} to accept",
+            "text": "{name} has your request. You pay nothing until they accept."
+          },
+          "assigned": {
+            "title": "Pay to confirm",
+            "text": "{name} accepted. Pay now and OnTheWay holds the money. {name} gets it only after you give them your code."
+          },
+          "funded": {
+            "title": "Paid. The money is held safely",
+            "text": "{name} can start now. Keep your 6-digit code private until the work is done."
+          },
+          "in_progress": {
+            "title": "{name} has started",
+            "text": "Check the work when they finish. Give the code only when you are happy."
+          },
+          "awaiting_confirmation": {
+            "title": "{name} says it's done",
+            "text": "Check the work. If it's right, confirm and the money goes to {name}. If not, report a problem and support keeps the money held."
+          },
+          "completed": {
+            "title": "Done and paid",
+            "text": "{name} got the money. A review helps the next person choose."
+          },
+          "cancelled": {
+            "title": "Cancelled",
+            "text": "This booking was cancelled. Anything you paid goes back to your wallet within 1 day."
+          },
+          "disputed": {
+            "title": "Support is looking at this",
+            "text": "The money stays held while our team talks with both of you, usually within 2 days."
+          },
+          "resolved": {
+            "title": "Case closed by support",
+            "text": "Support decided this case. The messages show what was decided and where the money went."
+          }
+        },
+        "doing": {
+          "open": {
+            "title": "{name} asked you",
+            "text": "Accept if you can do it. {name} pays after you accept, and you start only when it shows Paid and held."
+          },
+          "assigned": {
+            "title": "Waiting for {name} to pay",
+            "text": "You accepted. Don't start until this booking shows Paid and held."
+          },
+          "funded": {
+            "title": "{name} paid. You can start",
+            "text": "OnTheWay holds the money. Tap Start when you begin, so {name} knows."
+          },
+          "in_progress": {
+            "title": "You're working on it",
+            "text": "When you finish, ask {name} for the 6-digit code and enter it here. That releases your money."
+          },
+          "awaiting_confirmation": {
+            "title": "Waiting for {name} to confirm",
+            "text": "You marked it done. Enter {name}'s code, or wait for them to confirm."
+          },
+          "completed": {
+            "title": "Done. The money is in your wallet",
+            "text": "You kept {amount} after the 7% fee."
+          },
+          "cancelled": {
+            "title": "Cancelled",
+            "text": "This booking was cancelled. Nothing was paid out."
+          },
+          "disputed": {
+            "title": "Support is looking at this",
+            "text": "The money stays held while our team talks with both of you, usually within 2 days."
+          },
+          "resolved": {
+            "title": "Case closed by support",
+            "text": "Support decided this case. The messages show what was decided and where the money went."
+          }
+        }
+      },
+      "actions": {
+        "pay": "Pay {amount}",
+        "cancel": "Cancel booking",
+        "cancelRequest": "Cancel request",
+        "keep": "Keep it",
+        "confirmCancel": "Yes, cancel",
+        "report": "Report a problem",
+        "confirm": "Confirm and pay {name}",
+        "accept": "Accept",
+        "decline": "Decline",
+        "withdraw": "Withdraw",
+        "start": "Start the job",
+        "markDone": "Mark as done",
+        "message": "Message {name}",
+        "wallet": "Open wallet",
+        "findMore": "Find more work",
+        "post": "See the post"
+      },
+      "cancel": {
+        "title": "Cancel this booking?",
+        "refund": "You get {amount} back because the work hasn't started.",
+        "noRefund": "Nothing was paid yet, so nothing is charged.",
+        "rating": "Cancelling after you accepted can lower your rating. Only cancel if you must.",
+        "reason": "Reason (optional)",
+        "reasonPlaceholder": "e.g. My plans changed"
+      },
+      "report": {
+        "title": "What went wrong?",
+        "text": "The money stays held until support decides. Add what happened and any photos in the chat.",
+        "placeholder": "Tell support what happened…",
+        "send": "Send to support",
+        "error": "Write a few words so support knows what happened."
+      },
+      "pay": {
+        "title": "Pay now",
+        "price": "Price",
+        "fee": "Service fee (3%)",
+        "total": "You pay",
+        "note": "OnTheWay holds this until you give the code. If the work isn't done, you get it back.",
+        "method": "Pay with",
+        "methods": {
+          "bkash": "bKash",
+          "nagad": "Nagad",
+          "card": "Card",
+          "wallet": "Wallet balance"
+        }
+      },
+      "payout": {
+        "price": "Price",
+        "fee": "Service fee (7%)",
+        "total": "You get"
+      },
+      "code": {
+        "title": "Your 6-digit code",
+        "hint": "Give this to {name} only after the work is done. It releases your payment.",
+        "show": "Show code",
+        "hide": "Hide code",
+        "enterTitle": "Enter {name}'s code",
+        "enterHint": "Ask {name} for the 6-digit code when you finish.",
+        "submit": "Release payment",
+        "wrong": "That code doesn't match. Ask {name} again.",
+        "short": "Enter all 6 digits.",
+        "demo": "Demo code: {code}"
+      },
+      "review": {
+        "title": "Rate {name}",
+        "placeholder": "How was it? (optional)",
+        "send": "Post review",
+        "yours": "Your review",
+        "star": "{n} of 5 stars",
+        "pick": "Choose a rating."
+      },
+      "demo": {
+        "accept": "{name} accepts",
+        "pay": "{name} pays",
+        "start": "{name} starts",
+        "done": "{name} marks it done",
+        "confirm": "{name} confirms",
+        "resolve": "Support resolves it"
+      },
+      "toast": {
+        "paid": "Paid. {amount} is held safely.",
+        "cancelled": "Booking cancelled.",
+        "reported": "Sent to support. The money stays held.",
+        "started": "Started. {name} can see it.",
+        "markedDone": "Marked as done. Ask {name} for the code.",
+        "completed": "Payment released.",
+        "accepted": "Accepted. {name} will pay next.",
+        "declined": "Declined.",
+        "reviewed": "Thanks! Your review is posted."
+      },
+      "notFound": "We couldn't find this booking. It may be from another browser.",
+      "loading": "Loading booking…"
+    },
+    "post": {
+      "back": "My posts",
+      "offersTitle": "Offers",
+      "offersCaption": "Compare price, rating and note, then pick one person.",
+      "none": "No offers yet. Most posts get the first one within a few hours.",
+      "offerState": {
+        "waiting": "Waiting",
+        "chosen": "Chosen",
+        "declined": "Declined"
+      },
+      "facts": {
+        "where": "Area or route",
+        "when": "When",
+        "price": "Your price",
+        "views": "Views",
+        "posted": "Posted"
+      },
+      "details": "Details",
+      "noDetails": "No details added.",
+      "actions": {
+        "choose": "Choose",
+        "decline": "Decline",
+        "message": "Message",
+        "edit": "Edit",
+        "close": "Close post",
+        "again": "Post again",
+        "publish": "Publish",
+        "delete": "Delete draft",
+        "share": "Copy link",
+        "booking": "Open booking"
+      },
+      "choose": {
+        "title": "Choose {name}?",
+        "pay": "We tell {name} right away, and everyone else that you chose someone. Next you pay {amount} (price + 3%), and OnTheWay holds it until the work is done.",
+        "get": "We tell {name} right away, and everyone else that you chose someone. {name} pays next. You get {amount} after the 7% fee, when the trip is done.",
+        "confirm": "Choose {name}",
+        "back": "Not yet"
+      },
+      "picked": "You chose {name}",
+      "pickedText": "The other offers were declined. Follow every step in the booking.",
+      "doneText": "Done with {name}.",
+      "closedText": "This post is closed. Nobody new can send offers.",
+      "expiredText": "This post expired. Post it again with a new date.",
+      "draftText": "Only you can see this draft. Publish it to get offers.",
+      "liveText": "Members who match this post see it in For you.",
+      "demoOffer": "Demo: get an offer",
+      "toast": {
+        "chosen": "You chose {name}.",
+        "declined": "Offer declined. {name} is told kindly.",
+        "closed": "Post closed.",
+        "published": "Published. Members near you can see it now.",
+        "deleted": "Draft deleted.",
+        "copied": "Link copied.",
+        "saved": "Saved.",
+        "draft": "Saved as a draft.",
+        "newOffer": "New offer from {name}."
+      },
+      "sampleOffers": [
+        {
+          "name": "Shakil",
+          "who": "man2",
+          "note": "I'm close by and free this week.",
+          "rating": 4.7,
+          "jobs": 15
+        },
+        {
+          "name": "Rina",
+          "who": "woman1",
+          "note": "Done this many times. I can send photos.",
+          "rating": 4.9,
+          "jobs": 44
+        },
+        {
+          "name": "Babul",
+          "who": "man3",
+          "note": "I can do it today evening.",
+          "rating": 4.5,
+          "jobs": 7
+        },
+        {
+          "name": "Lima",
+          "who": "woman2",
+          "note": "Happy to help. Message me any time.",
+          "rating": 4.8,
+          "jobs": 26
+        }
+      ],
+      "notFound": "We couldn't find this post. It may be from another browser.",
+      "loading": "Loading post…"
+    },
+    "postForm": {
+      "newTitle": "New post",
+      "editTitle": "Edit post",
+      "subtitle": "Say what you need, or where you're going. Members who match will see it in For you.",
+      "service": "What kind of post?",
+      "services": {
+        "tasks": {
+          "title": "I need a task done",
+          "desc": "Repair, bazar, cleaning, errands"
+        },
+        "flat": {
+          "title": "I need a flat checked",
+          "desc": "Someone visits before you rent"
+        },
+        "send": {
+          "title": "I'm travelling, I can carry",
+          "desc": "Carry small parcels on your trip"
+        },
+        "ride": {
+          "title": "I have free seats",
+          "desc": "Share your car or bike seat"
+        }
+      },
+      "title": "Short title",
+      "titlePlaceholder": {
+        "tasks": "e.g. Fix the kitchen tap",
+        "flat": "e.g. Check a flat in Dhanmondi",
+        "send": "e.g. Going to Dhaka Friday, can carry small items",
+        "ride": "e.g. 2 seats to Patuakhali"
+      },
+      "details": "Details",
+      "detailsPlaceholder": "What needs doing, what to bring, who will be there…",
+      "where": "Area or route",
+      "wherePlaceholder": {
+        "tasks": "e.g. Band Road, Barishal",
+        "flat": "e.g. Dhanmondi 27, Dhaka",
+        "send": "e.g. Barishal → Dhaka",
+        "ride": "e.g. Barishal → Patuakhali"
+      },
+      "when": "When",
+      "whenPlaceholder": "e.g. Sat, 10:00 AM or Any day this week",
+      "price": "Your price (tk)",
+      "units": {
+        "send": "per parcel",
+        "ride": "per seat"
+      },
+      "priceHint": "People can offer a different price. You pick.",
+      "previewPay": "If you pick someone at this price",
+      "previewGet": "If someone books at this price",
+      "publish": "Publish post",
+      "draft": "Save as draft",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "fromWebsite": "We brought this over from the website. Check it and publish.",
+      "errors": {
+        "title": "Write a short title.",
+        "where": "Enter the area or route.",
+        "price": "Enter a price of at least 50 tk."
+      }
+    },
+    "myOffers": {
+      "title": "My offers",
+      "subtitle": "Offers you sent on other people's posts: waiting, accepted or closed.",
+      "tabs": {
+        "waiting": "Waiting",
+        "accepted": "Accepted",
+        "closed": "Closed"
+      },
+      "status": {
+        "waiting": "Waiting for reply",
+        "accepted": "Accepted",
+        "declined": "Not chosen",
+        "withdrawn": "Withdrawn",
+        "expired": "Expired"
+      },
+      "stats": {
+        "waiting": "Waiting for reply",
+        "accepted": "Accepted",
+        "rate": "Accepted rate"
+      },
+      "yourPrice": "Your price",
+      "theirPrice": "Their price {price}",
+      "postedBy": "{name}'s post",
+      "sentAt": "Sent {at}",
+      "justNow": "just now",
+      "yourNote": "Your message",
+      "text": {
+        "waiting": "{name} hasn't picked anyone yet. You'll get a notification when they do.",
+        "accepted": "{name} chose you. Open the booking for the next step.",
+        "declined": "{name} chose someone else. There are more posts for you.",
+        "withdrawn": "You took this offer back.",
+        "expired": "The post closed before {name} picked anyone."
+      },
+      "actions": {
+        "withdraw": "Withdraw",
+        "message": "Message",
+        "booking": "Open booking",
+        "find": "Find more posts",
+        "again": "Send a new offer"
+      },
+      "withdrawConfirm": "Withdraw this offer?",
+      "demoAccept": "Demo: {name} accepts",
+      "demoDecline": "Demo: {name} picks someone else",
+      "toast": {
+        "withdrawn": "Offer withdrawn.",
+        "accepted": "{name} accepted your offer.",
+        "declined": "{name} chose someone else."
+      },
+      "empty": {
+        "waiting": "No offers waiting. Send one from For you.",
+        "accepted": "No accepted offers yet.",
+        "closed": "Nothing closed yet."
+      },
+      "items": [
+        {
+          "id": "f1",
+          "service": "tasks",
+          "title": "Fan makes a noise and stops",
+          "name": "Nusrat",
+          "who": "woman1",
+          "where": "Nathullabad, Barishal",
+          "when": "Tomorrow, 10:00 AM",
+          "price": 400,
+          "myPrice": 400,
+          "note": "I can come tomorrow at 10. I'll bring a new capacitor.",
+          "sentAt": "2 days ago",
+          "status": "accepted",
+          "bookingId": "b2"
+        },
+        {
+          "id": "f2",
+          "service": "tasks",
+          "title": "Move a fridge to the 3rd floor",
+          "name": "Nazma",
+          "who": "woman2",
+          "where": "Kawnia, Barishal",
+          "when": "Sat, 5:00 PM",
+          "price": 600,
+          "myPrice": 650,
+          "note": "I'll bring one more person. No lift, so 650.",
+          "sentAt": "3 hours ago",
+          "status": "waiting"
+        },
+        {
+          "id": "f3",
+          "service": "send",
+          "title": "Documents to Khulna",
+          "name": "Babul",
+          "who": "man3",
+          "where": "Barishal → Khulna",
+          "when": "Mon, 7:00 AM",
+          "price": 120,
+          "myPrice": 120,
+          "note": "I take the Monday bus. Envelope is fine.",
+          "sentAt": "Yesterday",
+          "status": "waiting"
+        },
+        {
+          "id": "f4",
+          "service": "tasks",
+          "title": "Paint one bedroom",
+          "name": "Sharmin",
+          "who": "woman2",
+          "where": "Band Road, Barishal",
+          "when": "Next week",
+          "price": 1500,
+          "myPrice": 1800,
+          "note": "Two days of work with one coat of primer.",
+          "sentAt": "5 Dec",
+          "status": "declined"
+        },
+        {
+          "id": "f5",
+          "service": "flat",
+          "title": "Check a flat in Mohammadpur",
+          "name": "Tania",
+          "who": "woman1",
+          "where": "Mohammadpur, Dhaka",
+          "when": "Sun, 3:00 PM",
+          "price": 500,
+          "myPrice": 500,
+          "note": "I'm in Dhaka on Sunday. Video call while I check.",
+          "sentAt": "1 Dec",
+          "status": "withdrawn"
+        },
+        {
+          "id": "f6",
+          "service": "ride",
+          "title": "1 seat to Bhola",
+          "name": "Rashed",
+          "who": "man2",
+          "where": "Barishal → Bhola",
+          "when": "28 Nov",
+          "price": 200,
+          "myPrice": 180,
+          "note": "I have one small bag.",
+          "sentAt": "26 Nov",
+          "status": "expired"
+        }
+      ]
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitle": "Offers, payments and every step of your bookings, newest first.",
+      "markAll": "Mark all as read",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread"
+      },
+      "new": "New",
+      "empty": "Nothing here.",
+      "kinds": {
+        "posted": "You posted “{title}”.",
+        "draft": "You saved “{title}” as a draft.",
+        "offerIn": "{name} sent an offer on “{title}”.",
+        "chose": "You chose {name} for “{title}”.",
+        "declinedOffer": "You declined {name}'s offer on “{title}”.",
+        "closed": "You closed “{title}”.",
+        "offerSent": "You sent {name} an offer for “{title}”.",
+        "withdrew": "You withdrew your offer on “{title}”.",
+        "accepted": "{name} accepted your offer for “{title}”.",
+        "notChosen": "{name} chose someone else for “{title}”.",
+        "youAccepted": "You accepted {name}'s request for “{title}”.",
+        "paid": "You paid for “{title}”. The money is held.",
+        "theyPaid": "{name} paid for “{title}”. You can start.",
+        "started": "You started “{title}”.",
+        "theyStarted": "{name} started “{title}”.",
+        "markedDone": "You marked “{title}” as done.",
+        "theyMarkedDone": "{name} says “{title}” is done. Check and confirm.",
+        "completed": "“{title}” is complete and paid.",
+        "cancelled": "“{title}” was cancelled.",
+        "disputed": "You reported a problem with “{title}”.",
+        "resolved": "Support closed the case for “{title}”.",
+        "reviewed": "You reviewed {name}."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "kind": "offerIn",
+          "text": "Sohel sent an offer on “Fix the kitchen tap”.",
+          "at": "1 hour ago",
+          "unread": true,
+          "to": "myPosts",
+          "ref": "m1"
+        },
+        {
+          "id": "s2",
+          "kind": "theyMarkedDone",
+          "text": "Arif says “Flat visit in Mirpur 10” is done. Check and confirm.",
+          "at": "Yesterday, 6:10 PM",
+          "unread": true,
+          "to": "bookings",
+          "ref": "b4"
+        },
+        {
+          "id": "s3",
+          "kind": "theyPaid",
+          "text": "Tanvir paid for “Seat to Patuakhali”. The money is held.",
+          "at": "Today, 10:30 AM",
+          "unread": true,
+          "to": "bookings",
+          "ref": "b1"
+        },
+        {
+          "id": "s4",
+          "kind": "accepted",
+          "text": "Nusrat accepted your offer for “Fan makes a noise and stops”.",
+          "at": "2 days ago",
+          "unread": false,
+          "to": "bookings",
+          "ref": "b2"
+        },
+        {
+          "id": "s5",
+          "kind": "notChosen",
+          "text": "Sharmin chose someone else for “Paint one bedroom”.",
+          "at": "5 Dec",
+          "unread": false,
+          "to": "myOffers",
+          "ref": ""
+        },
+        {
+          "id": "s6",
+          "kind": "completed",
+          "text": "“Weekly bazar for Jahid” is complete. 233 tk is in your wallet.",
+          "at": "10 Dec",
+          "unread": false,
+          "to": "wallet",
+          "ref": ""
+        }
+      ]
+    },
+    "todo": {
+      "title": "Needs you",
+      "caption": "Things waiting on you, most urgent first.",
+      "none": "You're all caught up.",
+      "kinds": {
+        "pay": "Pay {name} for “{title}”",
+        "confirm": "{name} says “{title}” is done",
+        "choose": "{n} offers on “{title}”",
+        "start": "{name} paid. Start “{title}”",
+        "finish": "Get {name}'s code for “{title}”",
+        "reply": "{name} asked you: “{title}”",
+        "review": "Rate {name} for “{title}”"
+      },
+      "go": {
+        "pay": "Pay",
+        "confirm": "Check",
+        "choose": "See offers",
+        "start": "Start",
+        "finish": "Enter code",
+        "reply": "Reply",
+        "review": "Rate"
+      },
+      "oneOffer": "1 offer on “{title}”"
     }
   }
 }

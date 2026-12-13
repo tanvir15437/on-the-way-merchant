@@ -11,5 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LoginPage() {
   const locale = await getLocale()
   const t = await getDictionary()
-  return <LoginForm t={t.auth} registerHref={href(locale, "register")} />
+  return <LoginForm t={t.auth} registerHref={href(locale, "register")} dashboardHref={href(locale, "dashboard")} demoName={t.portal.user.name} />
 }

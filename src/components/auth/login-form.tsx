@@ -2,8 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { PillButton } from "@/components/site/kit"
+import { logIn, useSession } from "@/lib/session"
 import { CodeField, isValidPhone, normalizePhone, PhoneField, type AuthText } from "./fields"
 
 /** Auth page title: display font, smaller than a section title because it sits in a narrow column. */
@@ -11,11 +13,31 @@ export const authTitle = "font-display text-32 leading-[1.1] font-semibold track
 /** Full-width pill with the label left and the arrow right. */
 export const authSubmit = "w-full justify-between"
 
+/** Where to go after log in: a same-site path from ?next=, else the dashboard. */
+export function nextPath(fallback: string) {
+  const next = new URLSearchParams(window.location.search).get("next") ?? ""
+  return next.startsWith("/") && !next.startsWith("//") ? next : fallback
+}
+
+/** Shown on log in and sign up when the browser already has a session. */
+export function AlreadyIn({ t, name, dashboardHref }: { t: AuthText; name: string; dashboardHref: string }) {
+  return (
+    <p className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-card bg-paper px-4 py-3 text-16 text-ink">
+      <span>{name}</span>
+      <Link href={dashboardHref} className="font-semibold underline underline-offset-4">
+        {t.toDashboard}
+      </Link>
+    </p>
+  )
+}
+
 /**
- * Phone → 6-digit code → in. UI only: there is no API call yet, so the last
- * step says so honestly instead of pretending to log in.
+ * Phone → 6-digit code → in. DEMO: there is no API yet, so any valid number and any 6 digits log in
+ * by setting the demo session (lib/session), then open the dashboard or the ?next= page.
  */
-export function LoginForm({ t, registerHref }: { t: AuthText; registerHref: string }) {
+export function LoginForm({ t, registerHref, dashboardHref, demoName }: { t: AuthText; registerHref: string; dashboardHref: string; demoName: string }) {
+  const router = useRouter()
+  const session = useSession()
   const [step, setStep] = useState<"phone" | "code">("phone")
   const [phone, setPhone] = useState("")
   const [code, setCode] = useState("")
@@ -32,11 +54,14 @@ export function LoginForm({ t, registerHref }: { t: AuthText; registerHref: stri
     e.preventDefault()
     if (code.length !== 6) return setError(t.errors.code)
     setError(undefined)
-    toast(t.demo)
+    logIn({ name: session?.name ?? demoName })
+    toast.success(t.loggedIn)
+    router.push(nextPath(dashboardHref))
   }
 
   return (
     <div>
+      {session && <AlreadyIn t={t} name={session.name} dashboardHref={dashboardHref} />}
       <h1 className={authTitle}>{step === "phone" ? t.loginTitle : t.codeTitle}</h1>
       <p className="mt-3 text-18 text-body">
         {step === "phone" ? t.loginSubtitle : t.codeSent.replace("{phone}", normalizePhone(phone))}

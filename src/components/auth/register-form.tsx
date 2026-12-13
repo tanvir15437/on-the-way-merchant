@@ -1,16 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Check, Fingerprint, Hourglass, ScanFace } from "lucide-react"
 import { toast } from "sonner"
 import { PillButton } from "@/components/site/kit"
 import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
 import { fieldClass } from "@/components/site/form-kit"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { logIn, useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { CodeField, FieldError, isValidPhone, normalizePhone, PhoneField, type AuthText } from "./fields"
-import { authSubmit, authTitle } from "./login-form"
+import { authSubmit, authTitle, nextPath } from "./login-form"
 
 type Step = 0 | 1 | 2 | 3
 
@@ -35,9 +37,15 @@ export function RegisterForm({
 }: {
   t: AuthText
   services: Dictionary["nav"]["serviceItems"]
-  links: { login: string; terms: string; privacy: string }
+  links: { login: string; terms: string; privacy: string; dashboard: string; verification: string }
 }) {
+  const router = useRouter()
+  const session = useSession()
+  // already logged in (e.g. a member's "Sign up" link on the website): go on to the dashboard or ?next=
   const [step, setStep] = useState<Step>(0)
+  useEffect(() => {
+    if (session && step === 0) router.replace(nextPath(links.dashboard))
+  }, [session, step, router, links.dashboard])
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [code, setCode] = useState("")
@@ -56,7 +64,11 @@ export function RegisterForm({
     if (step === 1 && code.length !== 6) errs.code = t.errors.code
     setErrors(errs)
     if (Object.keys(errs).length) return
-    if (step === 2) toast(t.demo)
+    // DEMO: finishing sign up logs in with the first name given (lib/session).
+    if (step === 2) {
+      logIn({ name: name.trim() })
+      toast.success(t.loggedIn)
+    }
     setStep((s) => (s + 1) as Step)
   }
 
@@ -83,9 +95,15 @@ export function RegisterForm({
             )
           })}
         </ol>
-        <PillButton type="button" className={cn(authSubmit, "mt-8")} onClick={() => toast(t.demo)}>
+        <PillButton type="button" className={cn(authSubmit, "mt-8")} onClick={() => router.push(links.verification)}>
           {t.startVerification}
         </PillButton>
+        <p className="mt-6 text-center">
+          {/* from the website's "Post a task": ?next= opens the filled-in post */}
+          <Link href={nextPath(links.dashboard)} className="min-h-tap text-16 font-semibold text-ink underline underline-offset-4">
+            {nextPath("") ? t.continue : t.toDashboard}
+          </Link>
+        </p>
       </div>
     )
 

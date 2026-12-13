@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, CalendarDays, CircleCheck, Info, ReceiptText, Star, Wallet } from "lucide-react"
+import { TodoList } from "@/components/portal/activity"
 import { AreaChart, ServiceGauge, StatusBars } from "@/components/portal/charts"
 import { TopMatches } from "@/components/portal/for-you-view"
 import { Panel, StatStrip } from "@/components/portal/stat-strip"
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const statIcons = [CalendarCheck, CircleCheck, Wallet, ReceiptText, Star]
 
 /**
- * Member dashboard (structure from the team's own admin dashboard): KPI strip → earnings by month next to
+ * Member dashboard (structure from the team's own admin dashboard): what needs the member → KPI strip → earnings by month next to
  * bookings by status → completed by service next to what's coming up. DEMO data (config/portal-demo.ts).
  */
 export default async function DashboardPage() {
@@ -38,6 +39,10 @@ export default async function DashboardPage() {
           <CalendarDays aria-hidden className="size-4.5" /> {d.period}
         </p>
       </div>
+
+      <Panel title={t.portal.todo.title} caption={t.portal.todo.caption}>
+        <TodoList t={t.portal} locale={locale} links={{ bookings: href(locale, "bookings"), myPosts: href(locale, "myPosts"), dashboard: href(locale, "dashboard") }} />
+      </Panel>
 
       <StatStrip stats={d.stats.map((s, i) => ({ ...s, icon: statIcons[i] }))} trendLabel={t.portal.trend.vsLastMonth} />
 

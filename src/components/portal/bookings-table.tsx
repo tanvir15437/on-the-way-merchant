@@ -1,21 +1,56 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowDownWideNarrow, ChevronDown, ChevronLeft, ChevronRight, EllipsisVertical, Search } from "lucide-react"
-import { toast } from "sonner"
-import { AvatarPhoto, type DummyPerson } from "@/components/shared/avatar-photo"
+import Link from "next/link"
+import { ArrowDownWideNarrow, ArrowRight, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleX, Hourglass, Loader, Search } from "lucide-react"
+import { AvatarPhoto } from "@/components/shared/avatar-photo"
 import { TaskStatusBadge, type TaskStatus } from "@/components/shared/status-badge"
 import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { useDemo } from "@/lib/demo-store"
+import { bookingsView, type BookingView } from "@/lib/market"
 import { formatNumber, formatTaka } from "@/lib/money"
 import { cn } from "@/lib/utils"
+import { StatStrip } from "./stat-strip"
 
 type B = Dictionary["portal"]["bookings"]
-type Row = B["rows"][number]
+type Row = BookingView
 
-// DUMMY faces, by row position.
-const people: DummyPerson[] = ["man3", "woman1", "woman2", "man2", "woman2", "man1", "man3", "woman1", "man2", "woman2", "man1", "man3"]
+const activeStatuses: TaskStatus[] = ["open", "assigned", "funded", "in_progress"]
+
+/** Counts strip and list over the sample bookings plus the ones made in this browser. */
+export function BookingsOverview({
+  t,
+  services,
+  statusLabels,
+  locale,
+  bookingsHref,
+}: {
+  t: B
+  services: Dictionary["nav"]["serviceItems"]
+  statusLabels: Dictionary["status"]["task"]
+  locale: Locale
+  bookingsHref: string
+}) {
+  const s = useDemo()
+  const rows = useMemo(() => bookingsView(t.rows, s), [t.rows, s])
+  const count = (fn: (x: TaskStatus) => boolean) => formatNumber(rows.filter((r) => fn(r.status)).length, locale)
+  return (
+    <>
+      <StatStrip
+        stats={[
+          { label: t.stats.all, value: formatNumber(rows.length, locale), icon: CalendarCheck },
+          { label: t.stats.active, value: count((x) => activeStatuses.includes(x)), icon: Loader },
+          { label: t.stats.awaiting, value: count((x) => x === "awaiting_confirmation"), icon: Hourglass },
+          { label: t.stats.completed, value: count((x) => x === "completed"), icon: CircleCheck },
+          { label: t.stats.cancelled, value: count((x) => x === "cancelled"), icon: CircleX },
+        ]}
+      />
+      <BookingsTable t={t} rows={rows} services={services} statusLabels={statusLabels} locale={locale} bookingsHref={bookingsHref} />
+    </>
+  )
+}
 
 /** Small select in the filter row: native, so it works with keyboard and screen readers as is. */
 function FilterSelect({
@@ -65,12 +100,14 @@ export function BookingsTable({
   services,
   statusLabels,
   locale,
+  bookingsHref,
 }: {
   t: B
   rows: Row[]
   services: Dictionary["nav"]["serviceItems"]
   statusLabels: Dictionary["status"]["task"]
   locale: Locale
+  bookingsHref: string
 }) {
   const [tab, setTab] = useState<"all" | ServiceKey>("all")
   const [query, setQuery] = useState("")
@@ -88,7 +125,7 @@ export function BookingsTable({
         (tab === "all" || row.service === tab) &&
         (status === "all" || row.status === status) &&
         (role === "all" || row.role === role) &&
-        (!q || [row.name, row.where, row.message].some((v) => v.toLowerCase().includes(q))),
+        (!q || [row.name, row.where, row.message, row.title].some((v) => v.toLowerCase().includes(q))),
     )
     return sort === "amount" ? [...list].sort((a, b) => b.row.amount - a.row.amount) : list
   }, [indexed, tab, status, role, sort, query])
@@ -109,7 +146,6 @@ export function BookingsTable({
     fn(v)
     setPage(1)
   }
-  const more = () => toast(t.more)
 
   return (
     <div className="min-w-0 rounded-tile border border-line p-3 sm:p-5">
@@ -219,13 +255,13 @@ export function BookingsTable({
                 </tr>
               </thead>
               <tbody>
-                {shown.map(({ row, i }) => {
+                {shown.map(({ row }) => {
                   const Icon = navIcons[row.service as ServiceKey]
                   return (
-                    <tr key={row.name + row.when} className="border-b border-line last:border-0 hover:bg-paper/60">
+                    <tr key={row.id} className="border-b border-line last:border-0 hover:bg-paper/60">
                       <td className="px-3 py-4">
                         <div className="flex items-center gap-3">
-                          <AvatarPhoto who={people[i % people.length]} size={40} />
+                          <AvatarPhoto who={row.who} size={40} />
                           <div className="min-w-0">
                             <p className="truncate text-16 font-semibold text-ink">{row.name}</p>
                             <p className="truncate text-14 text-body">{t.roles[row.role as keyof B["roles"]]}</p>
@@ -239,7 +275,7 @@ export function BookingsTable({
                         </span>
                       </td>
                       <td className="px-3 py-4">
-                        <p className="truncate text-16 text-ink">{row.message}</p>
+                        <p className="truncate text-16 text-ink">{row.message || row.title}</p>
                         <p className="truncate text-14 text-body">{row.messageAt}</p>
                       </td>
                       <td className="truncate px-3 py-4 text-16 text-ink">{row.where}</td>
@@ -249,14 +285,13 @@ export function BookingsTable({
                       </td>
                       <td className="px-3 py-4 text-right text-16 font-semibold whitespace-nowrap text-ink tabular-nums">{formatTaka(row.amount * 100, locale)}</td>
                       <td className="px-3 py-4 text-right">
-                        <button
-                          type="button"
-                          onClick={more}
-                          aria-label={`${t.more}: ${row.name}`}
+                        <Link
+                          href={`${bookingsHref}/${row.id}`}
+                          aria-label={`${t.more}: ${row.title}`}
                           className="inline-grid size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-paper"
                         >
-                          <EllipsisVertical aria-hidden className="size-4" />
-                        </button>
+                          <ArrowRight aria-hidden className="size-4" />
+                        </Link>
                       </td>
                     </tr>
                   )
@@ -267,12 +302,12 @@ export function BookingsTable({
 
           {/* cards, below 1280px */}
           <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:hidden">
-            {shown.map(({ row, i }) => {
+            {shown.map(({ row }) => {
               const Icon = navIcons[row.service as ServiceKey]
               return (
-                <li key={row.name + row.when} className="flex flex-col gap-4 rounded-card border border-line p-4">
+                <li key={row.id} className="flex flex-col gap-4 rounded-card border border-line p-4">
                   <div className="flex items-center gap-3">
-                    <AvatarPhoto who={people[i % people.length]} size={40} />
+                    <AvatarPhoto who={row.who} size={40} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-16 font-semibold text-ink">{row.name}</p>
                       <p className="flex items-center gap-1.5 truncate text-14 text-body">
@@ -280,17 +315,16 @@ export function BookingsTable({
                         {services[row.service as ServiceKey].title} · {t.roles[row.role as keyof B["roles"]]}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={more}
-                      aria-label={`${t.more}: ${row.name}`}
+                    <Link
+                      href={`${bookingsHref}/${row.id}`}
+                      aria-label={`${t.more}: ${row.title}`}
                       className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-paper"
                     >
-                      <EllipsisVertical aria-hidden className="size-4" />
-                    </button>
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
                   </div>
                   <div className="rounded-card bg-paper px-3 py-2.5">
-                    <p className="line-clamp-2 text-14 text-ink">{row.message}</p>
+                    <p className="line-clamp-2 text-14 text-ink">{row.message || row.title}</p>
                     <p className="mt-0.5 text-12 text-body">{row.messageAt}</p>
                   </div>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

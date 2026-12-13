@@ -47,6 +47,9 @@ export const routes = {
   messages: "/messages",
   bookings: "/bookings",
   myPosts: "/my-posts",
+  newPost: "/my-posts/new",
+  myOffers: "/my-offers",
+  notifications: "/notifications",
   wallet: "/wallet",
   earnings: "/earnings",
   verification: "/verification",
@@ -71,6 +74,9 @@ const merchantRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
   "messages",
   "bookings",
   "myPosts",
+  "newPost",
+  "myOffers",
+  "notifications",
   "wallet",
   "earnings",
   "verification",
@@ -87,4 +93,9 @@ export function href(locale: Locale, key: RouteKey): string {
   const local = path === "/" ? `/${locale}` : `/${locale}${path}`
   const owner = merchantRoutes.has(key) ? "merchant" : "website"
   return owner === APP ? local : `${appUrl[owner]}${local}`
+}
+
+/** A page under a list route: hrefTo("en", "bookings", "b3") → "/en/bookings/b3". */
+export function hrefTo(locale: Locale, key: RouteKey, id: string): string {
+  return `${href(locale, key)}/${encodeURIComponent(id)}`
 }

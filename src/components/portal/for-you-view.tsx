@@ -11,6 +11,8 @@ import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { formatNumber, formatTaka, previewBreakdown } from "@/lib/money"
 import { areaCity, rank, useStoredPrefs, type AreaKey, type Reason, type RouteKey, type Scored } from "@/lib/match"
+import { useDemo } from "@/lib/demo-store"
+import { requestPerson, sendOffer } from "@/lib/market"
 import { cn } from "@/lib/utils"
 
 type F = Dictionary["portal"]["forYou"]
@@ -139,7 +141,8 @@ export function ForYouView({
   const [sort, setSort] = useState<"best" | "newest" | "price">("best")
   const [hidden, setHidden] = useState<string[]>([])
   const [saved, setSaved] = useState<string[]>([])
-  const [sent, setSent] = useState<string[]>([])
+  const demo = useDemo()
+  const [asked, setAsked] = useState<string[]>([])
   const [offerFor, setOfferFor] = useState<Post | null>(null)
   const [offerPrice, setOfferPrice] = useState("")
   const [offerNote, setOfferNote] = useState("")
@@ -265,7 +268,7 @@ export function ForYouView({
                 locale={locale}
                 messagesHref={messagesHref}
                 saved={saved.includes(s.item.id)}
-                sent={sent.includes(s.item.id)}
+                sent={!!demo.sent[s.item.id]}
                 onSave={() => toggleSave(s.item.id)}
                 onHide={() => hide(s.item.id)}
                 onOffer={() => openOffer(s.item)}
@@ -284,10 +287,13 @@ export function ForYouView({
                 locale={locale}
                 messagesHref={messagesHref}
                 saved={saved.includes(s.item.id)}
-                sent={sent.includes(s.item.id)}
+                sent={asked.includes(s.item.id)}
                 onSave={() => toggleSave(s.item.id)}
                 onAsk={() => {
-                  setSent((x) => [...x, s.item.id])
+                  const p = s.item
+                  const where = p.area ? m.areas[p.area as keyof MT["areas"]] : m.routes[p.route as keyof MT["routes"]]
+                  requestPerson(p, `${services[p.service as ServiceKey].title} · ${p.name}`, where ?? "")
+                  setAsked((x) => [...x, p.id])
                   toast.success(t.asked)
                 }}
               />
@@ -349,7 +355,7 @@ export function ForYouView({
             <form
               onSubmit={(e) => {
                 e.preventDefault()
-                setSent((x) => [...x, offerFor.id])
+                sendOffer(offerFor, offerTaka, offerNote.trim())
                 setOfferFor(null)
                 toast.success(t.sheet.sent)
               }}

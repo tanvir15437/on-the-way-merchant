@@ -86,7 +86,7 @@ export function MessagesView({
   }
 
   return (
-    <div className="grid h-[calc(100dvh-13rem)] min-h-[34rem] grid-cols-1 overflow-hidden rounded-tile border border-line lg:h-[calc(100dvh-16rem)] lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
+    <div className="grid h-[calc(100dvh-8.5rem)] min-h-[30rem] grid-cols-1 overflow-hidden rounded-tile border border-line lg:h-[calc(100dvh-10.5rem)] lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
       {/* conversations */}
       <section aria-label={t.listLabel} className={cn("min-h-0 flex-col border-line lg:flex lg:border-r", showThread ? "hidden" : "flex")}>
         <div className="grid gap-3 border-b border-line p-4">

@@ -1,6 +1,19 @@
 import type { Locale } from "@/i18n/config"
 
-// Every path in the site, without the locale prefix. Pages that are not
+/**
+ * On The Way is two apps: the public website and the merchant dashboard
+ * (log in, sign up and every logged-in page). This repo builds one of them;
+ * a link to a page of the other app gets that app's address in front.
+ * Set the addresses in .env.local (see .env.example).
+ */
+export const APP: "website" | "merchant" = "merchant"
+
+const appUrl = {
+  website: (process.env.NEXT_PUBLIC_WEBSITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  merchant: (process.env.NEXT_PUBLIC_MERCHANT_URL ?? "http://localhost:3001").replace(/\/$/, ""),
+}
+
+// Every path in both apps, without the locale prefix. Pages that are not
 // built yet still get a path here so links stay in one place.
 export const routes = {
   home: "/",
@@ -27,7 +40,7 @@ export const routes = {
   terms: "/terms",
   privacy: "/privacy",
   receive: "/how-it-works#receiving",
-  // Logged-in portal
+  // Merchant dashboard (see merchantRoutes)
   dashboard: "/dashboard",
   forYou: "/for-you",
   preferences: "/preferences",
@@ -48,8 +61,30 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes
 
-/** "/fees" + "en" → "/en/fees" */
+/** Pages served by the merchant dashboard; every other route is on the website. */
+const merchantRoutes: ReadonlySet<RouteKey> = new Set<RouteKey>([
+  "login",
+  "register",
+  "dashboard",
+  "forYou",
+  "preferences",
+  "messages",
+  "bookings",
+  "myPosts",
+  "wallet",
+  "earnings",
+  "verification",
+  "profile",
+  "settings",
+])
+
+/**
+ * "/fees" + "en" → "/en/fees" when the page is in this app,
+ * otherwise the other app's full address, e.g. "https://merchant.example.com/en/login".
+ */
 export function href(locale: Locale, key: RouteKey): string {
   const path = routes[key]
-  return path === "/" ? `/${locale}` : `/${locale}${path}`
+  const local = path === "/" ? `/${locale}` : `/${locale}${path}`
+  const owner = merchantRoutes.has(key) ? "merchant" : "website"
+  return owner === APP ? local : `${appUrl[owner]}${local}`
 }
